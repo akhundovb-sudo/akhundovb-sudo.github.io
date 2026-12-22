@@ -25,30 +25,162 @@
   .note { font-size:14px; }
   .shots { display:flex; gap:14px; overflow-x:auto; padding:8px 24px 32px; scrollbar-width:none; }
   .shots::-webkit-scrollbar { display:none; }
-  .shots img { flex:none; width:min(62vw,260px); height:auto; aspect-ratio:1320/2868; border-radius:22px; background:#111218; outline:1px solid rgba(255,255,255,.1); outline-offset:-1px; }
+  figure { flex:none; width:min(62vw,260px); margin:0; }
+  figcaption { text-align:center; font-size:15px; line-height:1.35; color:var(--muted); margin-bottom:14px; }
+  figcaption strong { display:block; font-size:21px; letter-spacing:-.01em; color:var(--fg); }
+  video { display:block; width:100%; height:auto; aspect-ratio:400/866; object-fit:cover; border-radius:30px; background:#000; border:1px solid #33343c; }
   @media (min-width:1000px) { .shots { justify-content:safe center; } }
   footer { text-align:center; padding:0 24px 48px; font-size:14px; }
   footer a { color:var(--muted); padding:12px; }
+  .top { position:relative; max-width:none; }
+  .top > :not(canvas) { position:relative; max-width:472px; margin-left:auto; margin-right:auto; }
+  #field { position:absolute; inset:0; width:100%; height:100%; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
+  .icon { position:relative; width:132px; height:132px; border-radius:30px; overflow:hidden; }
+  .icon img, .icon canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .cta { overflow:hidden; transition:transform .16s cubic-bezier(.23,1,.32,1); }
+  .bar { text-align:center; position:fixed; z-index:5; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:472px; margin:0 auto; box-shadow:0 10px 40px #000c; transform:translateY(160%); visibility:hidden; transition:transform .4s cubic-bezier(.23,1,.32,1), visibility 0s .4s; }
+  .bar.on { transform:none; visibility:visible; transition:transform .4s cubic-bezier(.23,1,.32,1); }
+  .bar.on:active { transform:scale(.98); }
+  footer { padding-bottom:120px; }
+  @media (prefers-reduced-motion:no-preference) {
+    .cta::after { content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 40%,#ff2d7e55 50%,transparent 60%); transform:translateX(-100%); animation:sweep 5s 1.6s ease-in-out infinite; }
+    @keyframes sweep { 0% { transform:translateX(-100%); } 22%,100% { transform:translateX(100%); } }
+    h1 span { display:inline-block; animation:rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 55ms); }
+    @keyframes rise { from { opacity:0; transform:translateY(22px) scale(.94); } }
+    figure { will-change:transform; }
+  }
 </style>
 </head>
 <body>
 <main>
   <section class="top">
-    <img class="icon" src="img/icon.jpg" width="112" height="112" alt="Dotorama app icon">
-    <h1>12 tiny games in one app</h1>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="icon"><img src="img/icon.jpg" width="132" height="132" alt="Dotorama app icon"><canvas id="logo" aria-hidden="true"></canvas></div>
+    <h1><span style="--i:0">12</span> <span style="--i:1">tiny</span> <span style="--i:2">games</span> <span style="--i:3">in</span> <span style="--i:4">one</span> <span style="--i:5">app</span></h1>
     <p>Brick breaker, parking puzzles, ball sort, merge and more. No Wi-Fi needed.</p>
     <a class="cta" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
     <p class="note">Dotorama is free on iPhone</p>
   </section>
-  <section class="shots" aria-label="Screenshots" tabindex="0">
-    <img src="img/01.jpg" width="560" height="1217" alt="Home screen with 12 tiny games">
-    <img src="img/02.jpg" width="560" height="1217" alt="Asteroid Runner: dodge the rocks">
-    <img src="img/03.jpg" width="560" height="1217" alt="Falling Figures: drop and merge numbers" loading="lazy">
-    <img src="img/04.jpg" width="560" height="1217" alt="Sortopia: sort every color" loading="lazy">
-    <img src="img/05.jpg" width="560" height="1217" alt="Brick Club: break the wall" loading="lazy">
-    <img src="img/06.jpg" width="560" height="1217" alt="Unparked: clear the parking jam" loading="lazy">
+  <section class="shots" aria-label="Games" tabindex="0">
+    <figure>
+      <figcaption><strong>Dodge the rocks</strong>Asteroid Runner</figcaption>
+      <video src="video/asteroid.mp4" poster="video/asteroid.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Asteroid Runner gameplay"></video>
+    </figure>
+    <figure>
+      <figcaption><strong>Drop and merge</strong>Falling Figures</figcaption>
+      <video src="video/falling.mp4" poster="video/falling.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Falling Figures gameplay"></video>
+    </figure>
+    <figure>
+      <figcaption><strong>Sort every color</strong>Sortopia</figcaption>
+      <video src="video/sortopia.mp4" poster="video/sortopia.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Sortopia gameplay"></video>
+    </figure>
+    <figure>
+      <figcaption><strong>Break the wall</strong>Brick Club</figcaption>
+      <video src="video/brick.mp4" poster="video/brick.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Brick Club gameplay"></video>
+    </figure>
+    <figure>
+      <figcaption><strong>Clear the jam</strong>Unparked</figcaption>
+      <video src="video/unparked.mp4" poster="video/unparked.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Unparked gameplay"></video>
+    </figure>
+    <figure>
+      <figcaption><strong>Hit the dots</strong>Tap Gun</figcaption>
+      <video src="video/tapgun.mp4" poster="video/tapgun.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Tap Gun gameplay"></video>
+    </figure>
   </section>
 </main>
 <footer><a href="./">Support</a><a href="privacy.html">Privacy</a></footer>
+<a class="cta bar" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
+<script>
+  // Play only the clips on screen; people who prefer less motion keep the still image.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting && !calm.matches) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { threshold: .15 });
+  document.querySelectorAll('video').forEach(v => { v.muted = true; seen.observe(v); });
+  // The App Store button follows once the first one has scrolled away.
+  const bar = document.querySelector('.bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(document.querySelector('.top .cta'));
+
+  // Phones lean and grow toward the centre as the row is swiped.
+  const row = document.querySelector('.shots'), figs = [...row.children];
+  let queued = false;
+  const lean = () => {
+    queued = false;
+    if (calm.matches || innerWidth >= 1000) return figs.forEach(f => f.style.transform = '');
+    const mid = row.scrollLeft + row.clientWidth / 2;
+    figs.forEach(f => {
+      const d = Math.max(-1, Math.min(1, (f.offsetLeft - row.offsetLeft + f.offsetWidth / 2 - mid) / row.clientWidth));
+      f.style.transform = `perspective(900px) rotateY(${-d * 22}deg) scale(${1 - Math.abs(d) * .1})`;
+    });
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(lean); } };
+  row.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); lean();
+
+  // Icon: the logo's own dots rebuild themselves as things from the games.
+  const star = [667,162,15,667,219,19,611,219,15,611,275,23,667,275,19,555,275,15,555,331,24,611,331,24,499,331,14,667,331,15,499,387,24,555,387,24,611,387,23,443,387,20,667,387,20,387,387,15,723,387,15,387,443,23,443,443,24,499,443,24,555,443,24,611,443,23,667,443,24,331,443,20,723,443,20,275,443,15,779,443,15,275,499,24,331,499,24,387,499,24,443,499,24,499,499,24,555,499,24,611,499,24,667,499,24,723,499,24,163,499,20,219,499,20,779,499,20,835,499,20,107,499,14,891,499,14,331,555,24,387,555,23,443,555,24,499,555,24,555,555,24,611,555,23,275,555,20,667,555,20,219,555,15,723,555,15,387,611,23,443,611,23,499,611,24,331,611,20,555,611,20,275,611,15,611,611,15,387,667,24,443,667,24,331,667,15,499,667,14,387,723,23,331,723,19,443,723,15,331,779,19,387,779,15,331,836,15];
+  const art = [
+    ['.......#.......','......###......','......###......','.....#####.....','.....##.##.....','.....##.##.....','.....#####.....','.....#####.....','....#######....','...#########...','...##.###.##...','...#..###..#...','.......#.......','......#.#......','.......#.......'],
+    ['...............','...............','...............','...............','....######.....','...##..#.##....','..##...#..##...','.#############.','.#############.','.##...###...##.','..#.#..#..#.#..','...###...###...','....#.....#....','...............','...............'],
+    ['...............','.....#####.....','...##.....##...','..#.........#..','..#..#...#..#..','.#...#...#...#.','.#...#...#...#.','.#...........#.','.#..#.....#..#.','.#..##...##..#.','..#..#####..#..','..#.........#..','...##.....##...','.....#####.....','...............']
+  ].map(g => g.flatMap((r, y) => [...r].flatMap((c, x) => c === '#' ? [[.107 + x * .056, .107 + y * .056, .022]] : [])));
+  const logo = [];
+  for (let i = 0; i < star.length; i += 3) logo.push([star[i] / 1000, star[i + 1] / 1000, star[i + 2] / 1000]);
+  const shapes = [logo, ...art], N = Math.max(...shapes.map(s => s.length));
+  // Extra dots double up on existing ones, so every shape uses the same set.
+  const full = shapes.map(s => Array.from({ length: N }, (_, i) => s[i % s.length]));
+  const dots = full[0].map((p, i) => { const a = i * 2.4; return { x: .5 + Math.cos(a) * .9, y: .5 + Math.sin(a) * .9, r: 0, vx: 0, vy: 0 }; });
+
+  const fit = c => {
+    const k = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return [g, w, h];
+  };
+  const lc = document.getElementById('logo'), fc = document.getElementById('field'), hero = document.querySelector('.top');
+  const ripples = [];
+  hero.addEventListener('pointerdown', e => { const b = hero.getBoundingClientRect(); ripples.push([e.clientX - b.left, e.clientY - b.top, performance.now()]); if (ripples.length > 4) ripples.shift(); });
+
+  let run = 0, t0 = 0, last = 0;
+  const frame = now => {
+    run = requestAnimationFrame(frame);
+    if (!t0) t0 = last = now;
+    const t = (now - t0) / 1000, steps = Math.min(6, Math.max(1, Math.round((now - last) / 8.3))); last = now;
+    // Logo holds 3.2 s, each game shape 2 s.
+    const u = t % 9.2, which = u < 3.2 ? 0 : 1 + Math.floor((u - 3.2) / 2), goal = full[which];
+    let [g, w, h] = fit(lc);
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2b2c35'); bg.addColorStop(1, '#17181d');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = '#ff2d7e';
+    dots.forEach((d, i) => {
+      const p = goal[i];
+      for (let s = 0; s < steps; s++) {
+        d.vx += ((p[0] - d.x) * 150 - d.vx * 20) / 120; d.vy += ((p[1] - d.y) * 150 - d.vy * 20) / 120;
+        d.x += d.vx / 120; d.y += d.vy / 120; d.r += (p[2] - d.r) * .08;
+      }
+      g.beginPath(); g.arc(d.x * w, d.y * h, d.r * w, 0, 7); g.fill();
+    });
+    [g, w, h] = fit(fc); g.clearRect(0, 0, w, h);
+    const step = 22;
+    for (let y = step / 2; y < h; y += step) for (let x = (w % step) / 2; x < w; x += step) {
+      let a = .1 + .16 * Math.max(0, Math.sin((x + y * 1.4) / 95 - t * 1.1)) ** 3, hot = 0;
+      for (const [rx, ry, rt] of ripples) {
+        const age = (now - rt) / 1000; if (age > 1.6) continue;
+        hot = Math.max(hot, (1 - Math.abs(Math.hypot(x - rx, y - ry) - age * 330) / 42) * (1 - age / 1.6));
+      }
+      g.fillStyle = hot > .05 ? `rgba(255,45,126,${Math.min(1, a + hot)})` : `rgba(255,255,255,${a})`;
+      g.beginPath(); g.arc(x, y, 1.3 + Math.max(0, hot) * 3, 0, 7); g.fill();
+    }
+  };
+  // Draw only while the top of the page is visible.
+  let near = true;
+  const power = () => {
+    const go = near && !document.hidden && !calm.matches;
+    if (go && !run) { last = performance.now(); run = requestAnimationFrame(frame); }
+    if (!go && run) { cancelAnimationFrame(run); run = 0; }
+    lc.hidden = fc.hidden = calm.matches;
+  };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; power(); }).observe(hero);
+  document.addEventListener('visibilitychange', power); calm.addEventListener('change', power); power();
+</script>
 </body>
 </html>
