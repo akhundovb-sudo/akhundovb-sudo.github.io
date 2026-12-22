@@ -4,33 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dotorama — Support</title>
+<meta name="description" content="Help and answers for Dotorama, 12 mini games for iPhone and iPad.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="img/icon.jpg">
 <style>
-  :root { color-scheme: light dark; --bg:#fff; --fg:#1b1b1f; --muted:#5f6068; --line:#e4e4ea; --accent:#d81b6a; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#07080c; --fg:#f2f2f5; --muted:#a0a0aa; --line:#2a2a30; --accent:#ff5c9f; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:40px 20px 80px; }
-  h1 { font-size:32px; margin:0 0 4px; }
-  h2 { font-size:20px; margin:32px 0 8px; }
-  .muted { color:var(--muted); }
-  a { color:var(--accent); }
+  :root { color-scheme:dark; --bg:#07080c; --fg:#f5f5f7; --muted:#a3a3ad; --accent:#ff2d7e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg) radial-gradient(circle,#1a1c24 1.2px,transparent 1.6px) 0 0/22px 22px; color:var(--fg); font:17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:680px; margin:0 auto; padding:40px 24px 72px; }
+  .home { display:inline-flex; align-items:center; gap:12px; min-height:48px; color:var(--fg); font-weight:600; text-decoration:none; }
+  .home img { width:44px; height:44px; border-radius:10px; }
+  h1 { font-size:48px; line-height:1.02; letter-spacing:-.035em; margin:40px 0 16px; text-wrap:balance; }
+  h2 { font-size:28px; letter-spacing:-.025em; margin:56px 0 20px; }
+  p, dd { color:var(--muted); margin:0; text-wrap:pretty; }
+  .mail { display:inline-block; margin:24px 0 0; padding:14px 22px; border-radius:14px; background:#e0125f; color:#fff; font-weight:600; text-decoration:none; }
+  .mail:active { transform:scale(.98); }
+  dl { margin:0; display:grid; gap:24px; } dt { font-weight:600; font-size:19px; } dd { margin-top:4px; }
+  a { color:var(--fg); text-underline-offset:3px; } a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 </style>
 </head>
 <body>
 <main>
-<h1>Dotorama</h1>
-<p class="muted">12 small games in one app for iPhone and iPad.</p>
+<a class="home" href="get.html"><img src="img/icon.jpg" width="44" height="44" alt="">Dotorama</a>
+<h1>How can we help?</h1>
+<p>Questions, bugs or ideas are welcome. Please include your device model and iOS version.</p>
+<a class="mail" href="mailto:akhundovb@gmail.com?subject=Dotorama">Email akhundovb@gmail.com</a>
 
-<h2>Support</h2>
-<p>Questions, bugs or ideas? Write to <a href="mailto:akhundovb@gmail.com">akhundovb@gmail.com</a>. Please include your device model and iOS version.</p>
-
-<h2>FAQ</h2>
-<p><strong>Does it work offline?</strong><br>Yes. Every game works without Wi-Fi or mobile data.</p>
-<p><strong>Where is my progress saved?</strong><br>On your device. Deleting the app deletes your progress.</p>
-<p><strong>What are stars?</strong><br>An in-game reward you earn by playing. They have no real-world value and can't be bought or cashed out.</p>
-<p><strong>How does the leaderboard work?</strong><br>Sign in to Game Center, then choose a nickname and country on the leaderboard screen. Your star total appears on the global leaderboard.</p>
+<h2>Answers</h2>
+<dl>
+<div><dt>Does it work offline?</dt><dd>Yes. Every game works without Wi-Fi or mobile data.</dd></div>
+<div><dt>Where is my progress saved?</dt><dd>On your device. App updates keep it. Deleting the app deletes it.</dd></div>
+<div><dt>What are stars?</dt><dd>An in-game reward you earn by playing. They have no real-world value and can't be bought or cashed out.</dd></div>
+<div><dt>How does the leaderboard work?</dt><dd>Sign in to Game Center, then choose a nickname and country on the leaderboard screen. Your star total appears on the global leaderboard.</dd></div>
+</dl>
 
 <h2>Privacy</h2>
-<p>Dotorama collects no personal data. Read the <a href="privacy.html">privacy policy</a>.</p>
+<p>We don't collect your personal data ourselves. Ads come from Google AdMob, which uses some device data. The <a href="privacy.html">privacy policy</a> explains what and why.</p>
 </main>
 </body>
 </html>

@@ -9,7 +9,11 @@
 <meta name="apple-itunes-app" content="app-id=6838222502">
 <meta property="og:title" content="Dotorama: 12 Mini Games">
 <meta property="og:description" content="12 tiny games in one app. No Wi-Fi needed. Free on the App Store.">
-<meta property="og:image" content="https://akhundovb-sudo.github.io/tiny-arcade/img/icon.jpg">
+<meta property="og:image" content="https://akhundovb-sudo.github.io/tiny-arcade/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://akhundovb-sudo.github.io/tiny-arcade/get.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.jpg">
 <style>
   :root { color-scheme: dark; --bg:#07080c; --fg:#f5f5f7; --muted:#a3a3ad; --accent:#ff2d7e; }
@@ -42,7 +46,7 @@
   .bar { text-align:center; position:fixed; z-index:5; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:472px; margin:0 auto; transform:translateY(160%); visibility:hidden; transition:transform .4s cubic-bezier(.23,1,.32,1), visibility 0s .4s; }
   .bar.on { transform:none; visibility:visible; transition:transform .4s cubic-bezier(.23,1,.32,1); }
   .bar.on:active { transform:scale(.98); }
-  footer { padding-bottom:120px; }
+  footer { padding-bottom:48px; }
   @media (prefers-reduced-motion:no-preference) {
     .cta::before { animation:glow 2.6s ease-in-out infinite; }
     @keyframes glow { 0%,100% { opacity:.45; } 50% { opacity:1; } }
@@ -51,6 +55,40 @@
     h1 span { display:inline-block; animation:rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 55ms); }
     @keyframes rise { from { opacity:0; transform:translateY(22px) scale(.94); } }
     figure { will-change:transform; }
+  }
+
+  /* Playable puzzle, game list, questions */
+  .shots { padding-bottom:56px; }
+  .jam { overflow:hidden; overflow:clip; background:#ff2d7e; color:#fff; padding:64px 20px 72px; }
+  .jam .in { max-width:980px; margin:0 auto; display:grid; gap:32px; align-items:center; }
+  h2 { font-size:40px; line-height:1.02; letter-spacing:-.035em; margin:0 0 12px; text-wrap:balance; }
+  .jam p { color:#fff; font-size:19px; font-weight:500; text-wrap:pretty; }
+  .lot { position:relative; width:100%; max-width:440px; aspect-ratio:1; margin:0 auto; border-radius:26px; background:#0d0d14 radial-gradient(circle,#2a2b36 1.4px,transparent 1.8px) 0 0/calc(100%/18) calc(100%/18); box-shadow:inset 0 0 0 4px #f1f1f5; }
+  .lot::after { content:""; position:absolute; right:-1px; top:calc(100%/6*2 + 4px); width:6px; height:calc(100%/6 - 8px); background:#0d0d14; }
+  .v { position:absolute; left:0; top:0; padding:0; border:0; background:none; touch-action:none; cursor:grab; border-radius:14px; -webkit-tap-highlight-color:transparent; transition:transform .22s cubic-bezier(.23,1,.32,1); }
+  .v.drag { cursor:grabbing; transition:none; }
+  .v:focus-visible { outline:3px solid #fff; outline-offset:-2px; }
+  .v img { position:absolute; left:50%; top:50%; pointer-events:none; user-select:none; -webkit-user-select:none; }
+  .lot.won .v { pointer-events:none; }
+  .lot.won .v[data-me] { transition:transform .7s cubic-bezier(.5,0,.9,.4), opacity .2s .5s; opacity:0; }
+  .say { display:flex; align-items:center; justify-content:center; gap:20px; min-height:48px; margin-top:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .again { font:inherit; color:#fff; background:none; border:0; min-height:48px; padding:0 4px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .get { display:none; max-width:440px; margin:16px auto 0; padding:16px 24px; border-radius:16px; background:#fff; color:#0b0b10; font-size:19px; font-weight:600; text-decoration:none; text-align:center; }
+  .get:active { transform:scale(.98); } .get:focus-visible, .again:focus-visible { outline:3px solid #0b0b10; outline-offset:3px; }
+  .solved .get { display:block; }
+  .part { max-width:1028px; margin:0 auto; padding:72px 24px 0; }
+  .list { list-style:none; margin:28px 0 0; padding:0; display:grid; gap:24px 32px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
+  .list li { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:16px; line-height:1.4; }
+  .list strong { display:block; color:var(--fg); font-size:19px; letter-spacing:-.01em; font-weight:600; }
+  .list svg { width:46px; height:46px; flex:none; fill:var(--accent); }
+  dl { margin:28px 0 0; display:grid; gap:28px 48px; }
+  dt { font-size:19px; font-weight:600; letter-spacing:-.01em; } dd { margin:6px 0 0; color:var(--muted); max-width:52ch; text-wrap:pretty; }
+  dd a { color:var(--fg); text-underline-offset:3px; }
+  .last { text-align:center; padding:88px 24px 56px; } .last .cta { position:relative; max-width:472px; margin:28px auto 0; }
+  .last h2 { font-size:48px; }
+  @media (min-width:760px) {
+    .jam { padding:88px 32px; } .jam .in { grid-template-columns:1fr 440px; gap:72px; } h2 { font-size:60px; } .last h2 { font-size:72px; }
+    dl { grid-template-columns:1fr 1fr; } h1 { font-size:56px; }
   }
 </style>
 </head>
@@ -90,6 +128,49 @@
       <video src="video/tapgun.mp4" poster="video/tapgun.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Tap Gun gameplay"></video>
     </figure>
   </section>
+  <section class="jam" id="jam" aria-labelledby="jam-t">
+    <div class="in">
+      <div>
+        <h2 id="jam-t">Stuck waiting?<br>Free the pink car.</h2>
+        <p>Slide the cars out of the way. This one is a warm-up from Unparked. The app has 60 more.</p>
+      </div>
+      <div>
+        <div class="lot" role="group" aria-label="Parking puzzle. Focus a car and use the arrow keys to slide it."></div>
+        <div class="say"><span aria-live="polite">Drag a car to start</span><button class="again" type="button" hidden>Start over</button></div>
+        <a class="get" href="https://apps.apple.com/app/id6838222502">Get the next 60 levels</a>
+      </div>
+    </div>
+  </section>
+  <section class="part" aria-labelledby="all-t">
+    <h2 id="all-t">All 12 games</h2>
+    <ul class="list">
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="25" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="15" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="45" cy="25" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="5" cy="35" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="5" cy="45" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="45" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="55" cy="55" r="4"/></svg><div><strong>Unparked</strong>Slide the cars, drive yours out</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="5" r="4"/><circle cx="25" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="25" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="45" cy="25" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="45" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="5" cy="55" r="4"/><circle cx="25" cy="55" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="45" cy="55" r="4"/><circle cx="65" cy="55" r="4"/><circle cx="25" cy="65" r="4"/><circle cx="45" cy="65" r="4"/></svg><div><strong>Asteroid Runner</strong>Dodge rocks, catch stars</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="5" cy="5" r="4"/><circle cx="15" cy="5" r="4"/><circle cx="25" cy="5" r="4"/><circle cx="35" cy="5" r="4"/><circle cx="45" cy="5" r="4"/><circle cx="55" cy="5" r="4"/><circle cx="65" cy="5" r="4"/><circle cx="5" cy="15" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="25" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="65" cy="15" r="4"/><circle cx="5" cy="25" r="4"/><circle cx="15" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="65" cy="25" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="25" cy="65" r="4"/><circle cx="35" cy="65" r="4"/><circle cx="45" cy="65" r="4"/></svg><div><strong>Brick Club</strong>Break walls of glowing dots</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="25" cy="5" r="4"/><circle cx="35" cy="5" r="4"/><circle cx="45" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="25" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="5" cy="25" r="4"/><circle cx="15" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="45" cy="25" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="65" cy="25" r="4"/><circle cx="5" cy="35" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="5" cy="45" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="45" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="25" cy="55" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="45" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="25" cy="65" r="4"/><circle cx="35" cy="65" r="4"/><circle cx="45" cy="65" r="4"/></svg><div><strong>Falling Figures</strong>Drop and merge numbers</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="15" cy="5" r="4"/><circle cx="55" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="15" cy="25" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="15" cy="65" r="4"/><circle cx="55" cy="65" r="4"/></svg><div><strong>Sortopia</strong>Sort the balls into tubes</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="25" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="5" cy="55" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="25" cy="55" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="45" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="65" cy="55" r="4"/></svg><div><strong>Stack Unchained</strong>Stack containers sky high</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="5" r="4"/><circle cx="45" cy="5" r="4"/><circle cx="55" cy="5" r="4"/><circle cx="65" cy="5" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="65" cy="15" r="4"/><circle cx="45" cy="25" r="4"/><circle cx="65" cy="25" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="5" cy="65" r="4"/></svg><div><strong>Arrowgance</strong>Clear the board of arrows</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="5" cy="5" r="4"/><circle cx="15" cy="5" r="4"/><circle cx="25" cy="5" r="4"/><circle cx="35" cy="5" r="4"/><circle cx="5" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="5" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="45" cy="25" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="65" cy="25" r="4"/><circle cx="5" cy="35" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="65" cy="55" r="4"/><circle cx="35" cy="65" r="4"/><circle cx="45" cy="65" r="4"/><circle cx="55" cy="65" r="4"/><circle cx="65" cy="65" r="4"/></svg><div><strong>Pair Enough</strong>Find every matching pair</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="15" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="55" cy="55" r="4"/></svg><div><strong>Tileception</strong>Slide the tiles into order</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="15" cy="5" r="4"/><circle cx="25" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="25" cy="15" r="4"/><circle cx="15" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><circle cx="15" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="45" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="65" cy="45" r="4"/></svg><div><strong>Watt Club</strong>Turn pipes, light every lamp</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="25" cy="5" r="4"/><circle cx="35" cy="5" r="4"/><circle cx="45" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="5" cy="25" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="65" cy="25" r="4"/><circle cx="5" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="5" cy="45" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="25" cy="65" r="4"/><circle cx="35" cy="65" r="4"/><circle cx="45" cy="65" r="4"/></svg><div><strong>Copy Me If You Can</strong>Watch the pattern, repeat it</div></li>
+      <li><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="35" cy="25" r="4"/><circle cx="5" cy="35" r="4"/><circle cx="25" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="45" cy="35" r="4"/><circle cx="65" cy="35" r="4"/><circle cx="35" cy="45" r="4"/><circle cx="15" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="35" cy="65" r="4"/></svg><div><strong>Tap Gun</strong>Hit the dots before they fade</div></li>
+    </ul>
+  </section>
+  <section class="part" aria-labelledby="qa-t">
+    <h2 id="qa-t">Good to know</h2>
+    <dl>
+      <div><dt>Does it work without Wi-Fi?</dt><dd>Yes. All 12 games play offline: on a plane, on the subway, anywhere.</dd></div>
+      <div><dt>Is it free?</dt><dd>Yes. Videos play only when you choose one, for example to continue a run or open more levels. Dotorama Pro is a one-time purchase that removes the ads.</dd></div>
+      <div><dt>What do I need?</dt><dd>An iPhone or iPad. You don't need an account to play.</dd></div>
+      <div><dt>Can I compete with other players?</dt><dd>Yes. Sign in with Game Center, pick a name and a country, and collect stars to climb the global Top 100.</dd></div>
+    </dl>
+  </section>
+  <section class="last">
+    <h2>Your next wait is coming</h2>
+    <a class="cta" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
+  </section>
 </main>
 <footer><a href="./">Support</a><a href="privacy.html">Privacy</a></footer>
 <a class="cta bar" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
@@ -103,8 +184,12 @@
   document.querySelectorAll('video').forEach(v => { v.muted = true; seen.observe(v); });
   // The App Store button follows once the first one has scrolled away.
   const bar = document.querySelector('.bar');
-  new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0))
-    .observe(document.querySelector('.top .cta'));
+  let past = false, busy = new Set();
+  const show = () => bar.classList.toggle('on', past && !busy.size);
+  new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(document.querySelector('.top .cta'));
+  // It steps aside for the puzzle and for the button at the end.
+  const aside = new IntersectionObserver(list => { list.forEach(e => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); show(); }, { threshold: .4 });
+  document.querySelectorAll('.lot, .last').forEach(e => aside.observe(e));
 
   // Phones lean and grow toward the centre as the row is swiped.
   const row = document.querySelector('.shots'), figs = [...row.children];
@@ -184,6 +269,60 @@
   };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; power(); }).observe(hero);
   document.addEventListener('visibilitychange', power); calm.addEventListener('change', power); power();
+
+  // Playable parking puzzle: [picture, row, column, length, direction]. The first car is yours.
+  {
+    const lot = document.querySelector('.lot'), jam = document.getElementById('jam'), say = jam.querySelector('.say span'), again = jam.querySelector('.again');
+    const START = [['car0',2,0,2,'h','Your pink car'],['truck1',1,3,3,'v','Yellow bus'],['truck0',5,2,3,'h','Blue truck'],['npc3',4,0,2,'v','Green car'],['npc1',1,5,2,'v','Turquoise car'],['npc0',0,4,2,'h','Beige car'],['npc2',4,4,2,'h','Yellow pickup']];
+    let cars = [], moves = 0, won = false;
+    const put = (c, at = c.at) => {
+      const cell = lot.clientWidth / 6, x = c.h ? at : c.line, y = c.h ? c.line : at;
+      c.el.style.width = cell * (c.h ? c.len : 1) + 'px'; c.el.style.height = cell * (c.h ? 1 : c.len) + 'px';
+      c.el.style.transform = `translate(${x * cell}px,${y * cell}px)`;
+      c.img.style.cssText = `width:${cell * c.len * .9}px;height:${cell * .84}px;object-fit:contain;transform:translate(-50%,-50%) rotate(${c.h ? 0 : -90}deg)`;
+    };
+    // How far the car can go each way before it meets another car or the wall.
+    const range = c => {
+      const busy = new Set();
+      cars.forEach(o => { if (o !== c) for (let i = 0; i < o.len; i++) busy.add(o.h ? o.line + ',' + (o.at + i) : (o.at + i) + ',' + o.line); });
+      const free = k => k >= 0 && k < 6 && !busy.has(c.h ? c.line + ',' + k : k + ',' + c.line);
+      let lo = c.at, hi = c.at;
+      while (free(lo - 1)) lo--;
+      while (free(hi + c.len)) hi++;
+      return [lo, hi];
+    };
+    const settle = (c, to) => {
+      if (to !== c.at) { c.at = to; moves++; again.hidden = false; say.textContent = moves === 1 ? '1 move' : moves + ' moves'; }
+      put(c);
+      if (c === cars[0] && c.at === 4) {
+        won = true; say.textContent = `You're out in ${moves} moves`; put(c, 7);
+        lot.classList.add('won'); jam.classList.add('solved');
+      }
+    };
+    START.forEach(([pic, r, col, len, d, name], n) => {
+      const el = document.createElement('button'), img = new Image(), c = { el, img, len, h: d === 'h' };
+      el.type = 'button'; el.className = 'v'; el.setAttribute('aria-label', name); if (!n) el.dataset.me = '';
+      img.src = `img/cars/${pic}.webp`; img.alt = ''; img.draggable = false; el.append(img); lot.append(el);
+      c.line = c.h ? r : col; c.from = c.at = c.h ? col : r; cars.push(c);
+      let grab = null;
+      el.addEventListener('pointerdown', e => { if (won) return; el.setPointerCapture(e.pointerId); grab = { p: c.h ? e.clientX : e.clientY, r: range(c), at: c.at }; el.classList.add('drag'); });
+      el.addEventListener('pointermove', e => {
+        if (!grab) return;
+        grab.at = Math.max(grab.r[0], Math.min(grab.r[1], c.at + ((c.h ? e.clientX : e.clientY) - grab.p) / (lot.clientWidth / 6)));
+        put(c, grab.at);
+      });
+      const drop = () => { if (!grab) return; const to = Math.round(grab.at); grab = null; el.classList.remove('drag'); settle(c, to); };
+      el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+      el.addEventListener('keydown', e => {
+        const s = { ArrowLeft: c.h && -1, ArrowRight: c.h && 1, ArrowUp: !c.h && -1, ArrowDown: !c.h && 1 }[e.key];
+        if (!s || won) return;
+        e.preventDefault(); const [lo, hi] = range(c), to = c.at + s; if (to >= lo && to <= hi) settle(c, to);
+      });
+    });
+    again.addEventListener('click', () => { won = false; moves = 0; lot.classList.remove('won'); jam.classList.remove('solved'); cars.forEach(c => { c.at = c.from; put(c); }); again.hidden = true; say.textContent = 'Drag a car to start'; });
+    const lay = () => cars.forEach(c => put(c, won && c === cars[0] ? 7 : c.at));
+    addEventListener('resize', lay); lay();
+  }
 </script>
 </body>
 </html>
