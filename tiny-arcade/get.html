@@ -37,14 +37,17 @@
   #field { position:absolute; inset:0; width:100%; height:100%; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
   .icon { position:relative; width:132px; height:132px; border-radius:30px; overflow:hidden; }
   .icon img, .icon canvas { position:absolute; inset:0; width:100%; height:100%; }
-  .cta { overflow:hidden; transition:transform .16s cubic-bezier(.23,1,.32,1); }
-  .bar { text-align:center; position:fixed; z-index:5; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:472px; margin:0 auto; box-shadow:0 10px 40px #000c; transform:translateY(160%); visibility:hidden; transition:transform .4s cubic-bezier(.23,1,.32,1), visibility 0s .4s; }
+  .cta { color:#fff; background:linear-gradient(100deg,#e0125f,#f0226f 50%,#e0125f); isolation:isolate; transition:transform .16s cubic-bezier(.23,1,.32,1); }
+  .cta::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; box-shadow:0 0 14px #ff2d7eb3, 0 0 44px #ff2d7e80; pointer-events:none; }
+  .bar { text-align:center; position:fixed; z-index:5; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:472px; margin:0 auto; transform:translateY(160%); visibility:hidden; transition:transform .4s cubic-bezier(.23,1,.32,1), visibility 0s .4s; }
   .bar.on { transform:none; visibility:visible; transition:transform .4s cubic-bezier(.23,1,.32,1); }
   .bar.on:active { transform:scale(.98); }
   footer { padding-bottom:120px; }
   @media (prefers-reduced-motion:no-preference) {
-    .cta::after { content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 40%,#ff2d7e55 50%,transparent 60%); transform:translateX(-100%); animation:sweep 5s 1.6s ease-in-out infinite; }
-    @keyframes sweep { 0% { transform:translateX(-100%); } 22%,100% { transform:translateX(100%); } }
+    .cta::before { animation:glow 2.6s ease-in-out infinite; }
+    @keyframes glow { 0%,100% { opacity:.45; } 50% { opacity:1; } }
+    .cta::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(105deg,transparent 40%,#ffffff66 50%,transparent 60%) no-repeat 200% 0/250% 100%; animation:sweep 5s 1.6s ease-in-out infinite; pointer-events:none; }
+    @keyframes sweep { 0% { background-position:200% 0; } 24%,100% { background-position:-100% 0; } }
     h1 span { display:inline-block; animation:rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 55ms); }
     @keyframes rise { from { opacity:0; transform:translateY(22px) scale(.94); } }
     figure { will-change:transform; }
