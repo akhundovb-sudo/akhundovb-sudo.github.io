@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can you beat it? Dotorama daily puzzle</title>
+<meta name="description" content="A friend challenged you to today's Dotorama puzzle. Free on the App Store.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff2d86">
+<meta property="og:title" content="Can you beat it?">
+<meta property="og:description" content="A friend challenged you to the Dotorama daily puzzle.">
+<meta property="og:image" content="https://akhundovb-sudo.github.io/tiny-arcade/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.jpg">
+<style>
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:32px 24px calc(32px + env(safe-area-inset-bottom));
+    color:#fff; background:#ff2d86 radial-gradient(circle,#ffffff29 1.3px,transparent 1.7px) 0 0/18px 18px;
+    font:500 18px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+  main { width:100%; max-width:420px; margin:0 auto; }
+  p { margin:0; }
+  h1 { font-size:44px; line-height:1.02; letter-spacing:-.035em; margin:0; text-wrap:balance; }
+  canvas { display:block; width:100%; margin:36px 0; }
+  a { display:flex; align-items:center; justify-content:center; min-height:58px; padding:14px 24px; border-radius:18px; font-size:19px; font-weight:600; text-align:center; text-decoration:none; }
+  a:active { transform:scale(.98); }
+  a:focus-visible { outline:3px solid #0b0b10; outline-offset:3px; }
+  .get { margin-top:32px; background:#0b0b10; color:#fff; }
+  .open { margin-top:12px; background:#fff; color:#0b0b10; }
+  .note { margin-top:20px; font-size:16px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <p id="what">Dotorama</p>
+  <canvas id="time" role="img" hidden></canvas>
+  <h1 id="ask">Can you beat it?</h1>
+  <a class="get" id="get" href="https://apps.apple.com/app/id6838222502">Get Dotorama for free</a>
+  <a class="open" id="open" href="dotorama://play" hidden>I have it, open the puzzle</a>
+  <p class="note" id="note">For iPhone and iPad</p>
+</main>
+<script>
+(function () {
+  var T = {
+    en: ['Daily puzzle', 'Can you beat it?', 'Get Dotorama for free', 'I have it, open the puzzle', 'For iPhone and iPad'],
+    ru: ['Задача дня', 'Сможешь быстрее?', 'Скачать Dotorama бесплатно', 'Уже есть, открыть задачу', 'Для iPhone и iPad'],
+    tr: ['Günün bulmacası', 'Geçebilir misin?', 'Dotorama’yı ücretsiz indir', 'Bende var, bulmacayı aç', 'iPhone ve iPad için'],
+    es: ['Reto diario', '¿Puedes superarlo?', 'Descargar Dotorama gratis', 'Ya la tengo, abrir el reto', 'Para iPhone y iPad'],
+    pt: ['Desafio diário', 'Consegue superar?', 'Baixar o Dotorama grátis', 'Já tenho, abrir o desafio', 'Para iPhone e iPad']
+  };
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!T[lang]) lang = 'en';
+  var t = T[lang], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  $('ask').textContent = t[1]; $('get').textContent = t[2]; $('open').textContent = t[3]; $('note').textContent = t[4];
+  // Из адреса берём только числа и имя игры буквами: чужой текст на страницу не попадёт.
+  var q = new URLSearchParams(location.search), d = q.get('d') || '', s = q.get('t') || '', g = q.get('g') || '';
+  var ok = /^\d{1,6}$/.test(d) && /^\d{1,5}$/.test(s) && +s > 0 && +s < 36000 && /^[a-zA-Z]{1,20}$/.test(g);
+  $('what').textContent = t[0];
+  if (!ok) return;
+  $('what').textContent = t[0] + ' · ' + new Date((+d + .5) * 864e5).toLocaleDateString(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  $('open').href = 'dotorama://play?d=' + d + '&g=' + g + '&t=' + s; $('open').hidden = false;
+  var F = { 0:['01110','10001','10001','10001','10001','10001','01110'], 1:['00100','01100','00100','00100','00100','00100','01110'],
+    2:['01110','10001','00001','00010','00100','01000','11111'], 3:['11111','00010','00100','00010','00001','10001','01110'],
+    4:['00010','00110','01010','10010','11111','00010','00010'], 5:['11111','10000','11110','00001','00001','10001','01110'],
+    6:['01110','10000','10000','11110','10001','10001','01110'], 7:['11111','00001','00010','00100','00100','00100','00100'],
+    8:['01110','10001','10001','01110','10001','10001','01110'], 9:['01110','10001','10001','01111','00001','00001','01110'],
+    ':':['0','0','1','0','1','0','0'] };
+  var text = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2), rows = [];
+  for (var r = 0; r < 7; r++) rows.push(text.split('').map(function (c) { return F[c][r]; }).join('0'));
+  var c = $('time'), n = rows[0].length, k = 40; c.width = n * k; c.height = 7 * k; c.hidden = false; c.setAttribute('aria-label', text);
+  if (n < 22) c.style.maxWidth = n * 18 + 'px';
+  var x = c.getContext('2d'); x.fillStyle = '#fff';
+  rows.forEach(function (row, y) { row.split('').forEach(function (v, i) { if (v === '1') { x.beginPath(); x.arc((i + .5) * k, (y + .5) * k, k * .42, 0, 7); x.fill(); } }); });
+})();
+</script>
+</body>
+</html>
