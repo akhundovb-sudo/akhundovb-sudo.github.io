@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dotorama: 12 Mini Games for iPhone</title>
 <meta name="description" content="12 tiny games in one app. No Wi-Fi needed. Free on the App Store.">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#ff2d86">
 <meta name="apple-itunes-app" content="app-id=6838222502">
 <meta property="og:title" content="Dotorama: 12 Mini Games">
 <meta property="og:description" content="12 tiny games in one app. No Wi-Fi needed. Free on the App Store.">
@@ -16,53 +16,47 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.jpg">
 <style>
-  :root { color-scheme: dark; --bg:#07080c; --fg:#f5f5f7; --muted:#a3a3ad; --accent:#ff2d7e; }
+  :root { --pink:#ff2d86; --ink:#0b0b10; --fg:#fff; --muted:#a3a3ad; --soft:cubic-bezier(.22,1,.36,1); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
-  .top { max-width:520px; margin:0 auto; padding:40px 24px 32px; text-align:center; }
-  .icon { width:112px; height:112px; border-radius:25px; display:block; margin:0 auto 20px; outline:1px solid rgba(255,255,255,.1); outline-offset:-1px; }
-  h1 { font-size:34px; line-height:1.1; letter-spacing:-.02em; margin:0 0 10px; text-wrap:balance; }
-  p { margin:0; color:var(--muted); text-wrap:balance; }
-  .cta { display:block; margin:26px 0 12px; padding:17px 24px; border-radius:16px; background:#fff; color:#000; font-size:19px; font-weight:600; text-decoration:none; }
-  .cta:active { transform:scale(.98); }
-  .cta:focus-visible, footer a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-  .note { font-size:14px; }
-  .shots { display:flex; gap:14px; overflow-x:auto; padding:8px 24px 32px; scrollbar-width:none; }
-  .shots::-webkit-scrollbar { display:none; }
-  figure { flex:none; width:min(62vw,260px); margin:0; }
-  figcaption { text-align:center; font-size:15px; line-height:1.35; color:var(--muted); margin-bottom:14px; }
-  figcaption strong { display:block; font-size:21px; letter-spacing:-.01em; color:var(--fg); }
-  video { display:block; width:100%; height:auto; aspect-ratio:400/866; object-fit:cover; border-radius:30px; background:#000; border:1px solid #33343c; }
-  @media (min-width:1000px) { .shots { justify-content:safe center; } }
-  footer { text-align:center; padding:0 24px 48px; font-size:14px; }
-  footer a { color:var(--muted); padding:12px; }
-  .top { position:relative; max-width:none; }
-  .top > :not(canvas) { position:relative; max-width:472px; margin-left:auto; margin-right:auto; }
-  #field { position:absolute; inset:0; width:100%; height:100%; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
-  .icon { position:relative; width:132px; height:132px; border-radius:30px; overflow:hidden; }
-  .icon img, .icon canvas { position:absolute; inset:0; width:100%; height:100%; }
-  .cta { color:#fff; background:linear-gradient(100deg,#e0125f,#f0226f 50%,#e0125f); isolation:isolate; transition:transform .16s cubic-bezier(.23,1,.32,1); }
-  .cta::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; box-shadow:0 0 14px #ff2d7eb3, 0 0 44px #ff2d7e80; pointer-events:none; }
-  .bar { text-align:center; position:fixed; z-index:5; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); max-width:472px; margin:0 auto; transform:translateY(160%); visibility:hidden; transition:transform .4s cubic-bezier(.23,1,.32,1), visibility 0s .4s; }
-  .bar.on { transform:none; visibility:visible; transition:transform .4s cubic-bezier(.23,1,.32,1); }
-  .bar.on:active { transform:scale(.98); }
-  footer { padding-bottom:48px; }
-  @media (prefers-reduced-motion:no-preference) {
-    .cta::before { animation:glow 2.6s ease-in-out infinite; }
-    @keyframes glow { 0%,100% { opacity:.45; } 50% { opacity:1; } }
-    .cta::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(105deg,transparent 40%,#ffffff66 50%,transparent 60%) no-repeat 200% 0/250% 100%; animation:sweep 5s 1.6s ease-in-out infinite; pointer-events:none; }
-    @keyframes sweep { 0% { background-position:200% 0; } 24%,100% { background-position:-100% 0; } }
-    h1 span { display:inline-block; animation:rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 55ms); }
-    @keyframes rise { from { opacity:0; transform:translateY(22px) scale(.94); } }
-    figure { will-change:transform; }
-  }
+  html { -webkit-text-size-adjust:100%; background:#000; }
+  body { margin:0; background:#000; color:var(--fg); font:500 16px/24px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3 { margin:0; font-weight:700; letter-spacing:-.045em; text-wrap:balance; }
+  p { margin:0; text-wrap:pretty; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .skip { position:absolute; left:16px; top:-80px; z-index:9; background:#fff; color:#000; padding:12px 16px; border-radius:12px; } .skip:focus { top:16px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:12px 24px; border-radius:999px; background:var(--ink); color:#fff; font-size:18px; line-height:28px; font-weight:600; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; transition:transform .5s var(--soft); }
+  .btn:active { transform:scale(.97); }
+  .btn.light { background:#fff; color:var(--ink); }
 
-  /* Playable puzzle, game list, questions */
-  .shots { padding-bottom:56px; }
-  .jam { overflow:hidden; overflow:clip; background:#ff2d7e; color:#fff; padding:64px 20px 72px; }
+  /* First screen: tap to drop, equal balls merge */
+  .hero { position:relative; min-height:100vh; min-height:100svh; overflow:hidden; background:var(--pink) radial-gradient(circle,#ffffff2e 1.2px,transparent 1.7px) 0 0/24px 24px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+  .hero canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .hero .in { position:relative; max-width:1180px; margin:0 auto; padding:24px 24px 232px; pointer-events:none; }
+  .hero a { pointer-events:auto; }
+  .brand { display:flex; align-items:center; gap:12px; font-size:18px; line-height:28px; font-weight:600; letter-spacing:-.01em; }
+  .brand img { width:40px; height:40px; border-radius:10px; display:block; }
+  .brand span { margin-left:auto; font-size:14px; line-height:20px; font-variant-numeric:tabular-nums; }
+  h1 { font-size:72px; line-height:.92; margin:32px 0 16px -3px; }
+  .hero .sub { font-size:18px; line-height:26px; max-width:36ch; font-weight:600; margin-bottom:24px; }
+
+  /* Names running by */
+  .strip { overflow:hidden; background:var(--ink); padding:16px 0; }
+  .strip div { display:flex; width:max-content; animation:run 40s linear infinite; }
+  .strip span { font-size:24px; line-height:32px; font-weight:700; letter-spacing:-.03em; padding-right:40px; position:relative; white-space:nowrap; }
+  .strip span::after { content:""; position:absolute; right:16px; top:13px; width:8px; height:8px; border-radius:50%; background:var(--pink); }
+  @keyframes run { to { transform:translateX(-50%); } }
+
+  /* Cards slide over one another */
+  .stack { padding:12px 12px 12px; max-width:1204px; margin:0 auto; }
+  .card { position:sticky; top:12px; height:580px; max-height:calc(100svh - 24px); min-height:440px; margin-bottom:12px; border-radius:32px; overflow:hidden; color:var(--ink); padding:24px; }
+  .card p { font-size:16px; line-height:24px; font-weight:600; }
+  .card h3 { font-size:48px; line-height:.96; margin-top:8px; }
+  .card video { position:absolute; left:50%; top:176px; width:264px; height:auto; aspect-ratio:400/866; margin-left:-132px; border-radius:40px; background:#000; border:6px solid var(--ink); object-fit:cover; }
+
+  .jam { overflow:hidden; overflow:clip; background:var(--pink); color:#fff; padding:80px 20px; border-radius:32px; margin:0 12px; position:relative; }
   .jam .in { max-width:980px; margin:0 auto; display:grid; gap:32px; align-items:center; }
-  h2 { font-size:40px; line-height:1.02; letter-spacing:-.035em; margin:0 0 12px; text-wrap:balance; }
-  .jam p { color:#fff; font-size:19px; font-weight:500; text-wrap:pretty; }
+  h2 { font-size:60px; line-height:.94; margin-bottom:16px; }
+  .jam p { font-size:18px; line-height:28px; }
   .lot { position:relative; width:100%; max-width:440px; aspect-ratio:1; margin:0 auto; border-radius:26px; background:#0d0d14 radial-gradient(circle,#2a2b36 1.4px,transparent 1.8px) 0 0/calc(100%/18) calc(100%/18); box-shadow:inset 0 0 0 4px #f1f1f5; }
   .lot::after { content:""; position:absolute; right:-1px; top:calc(100%/6*2 + 4px); width:6px; height:calc(100%/6 - 8px); background:#0d0d14; }
   .v { position:absolute; left:0; top:0; padding:0; border:0; background:none; touch-action:none; cursor:grab; border-radius:14px; -webkit-tap-highlight-color:transparent; transition:transform .22s cubic-bezier(.23,1,.32,1); }
@@ -73,74 +67,92 @@
   .lot.won .v[data-me] { transition:transform .7s cubic-bezier(.5,0,.9,.4), opacity .2s .5s; opacity:0; }
   .say { display:flex; align-items:center; justify-content:center; gap:20px; min-height:48px; margin-top:16px; font-weight:600; font-variant-numeric:tabular-nums; }
   .again { font:inherit; color:#fff; background:none; border:0; min-height:48px; padding:0 4px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-  .get { display:none; max-width:440px; margin:16px auto 0; padding:16px 24px; border-radius:16px; background:#fff; color:#0b0b10; font-size:19px; font-weight:600; text-decoration:none; text-align:center; }
-  .get:active { transform:scale(.98); } .get:focus-visible, .again:focus-visible { outline:3px solid #0b0b10; outline-offset:3px; }
-  .solved .get { display:block; }
-  .part { max-width:1028px; margin:0 auto; padding:72px 24px 0; }
-  .list { list-style:none; margin:28px 0 0; padding:0; display:grid; gap:24px 32px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
-  .list li { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:16px; line-height:1.4; }
-  .list strong { display:block; color:var(--fg); font-size:19px; letter-spacing:-.01em; font-weight:600; }
-  .list svg { width:46px; height:46px; flex:none; fill:var(--accent); }
-  dl { margin:28px 0 0; display:grid; gap:28px 48px; }
-  dt { font-size:19px; font-weight:600; letter-spacing:-.01em; } dd { margin:6px 0 0; color:var(--muted); max-width:52ch; text-wrap:pretty; }
-  dd a { color:var(--fg); text-underline-offset:3px; }
-  .last { text-align:center; padding:88px 24px 56px; } .last .cta { position:relative; max-width:472px; margin:28px auto 0; }
-  .last h2 { font-size:48px; }
+  .again:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .get { display:none; margin:16px auto 0; max-width:440px; } .solved .get { display:flex; }
+
+  .line { max-width:900px; margin:0 auto; padding:96px 24px; font-size:48px; line-height:1; font-weight:700; letter-spacing:-.045em; }
+  .line span { opacity:.28; transition:opacity .7s var(--soft); } .line span.on { opacity:1; }
+
+  .part { max-width:1180px; margin:0 auto; padding:0 12px 80px; } .part h2 { padding:0 12px; margin-bottom:32px; }
+  .list { list-style:none; margin:0; padding:0; display:grid; gap:8px; grid-template-columns:repeat(2,1fr); }
+  .list li { background:#181818; border-radius:24px; padding:16px; color:var(--muted); font-size:14px; line-height:20px; display:flex; flex-direction:column; justify-content:space-between; gap:32px; }
+  .list strong { display:block; color:#fff; font-size:18px; line-height:24px; letter-spacing:-.02em; font-weight:600; margin-bottom:4px; }
+  .list svg { width:40px; height:40px; fill:var(--pink); }
+  details { background:#181818; border-radius:24px; margin-bottom:8px; }
+  summary { list-style:none; cursor:pointer; padding:16px 56px 16px 20px; min-height:56px; font-size:18px; line-height:24px; font-weight:600; letter-spacing:-.01em; position:relative; border-radius:24px; } summary::-webkit-details-marker { display:none; }
+  summary::before, summary::after { content:""; position:absolute; right:20px; top:27px; width:16px; height:2px; border-radius:2px; background:var(--pink); transition:transform .5s var(--soft); } summary::after { transform:rotate(90deg); } [open] summary::after { transform:none; }
+  details p { padding:0 20px 20px; color:#c8c8d0; max-width:62ch; }
+
+  .last { background:var(--pink); text-align:center; padding:96px 24px 112px; border-radius:32px 32px 0 0; position:relative; }
+  main { overflow-x:clip; }
+  .last h2 { font-size:72px; line-height:.92; margin-bottom:32px; } .last > * { position:relative; }
+  .last img { position:absolute; width:190px; height:190px; } .last img:nth-of-type(1) { left:-96px; top:-88px; transform:rotate(-18deg); } .last img:nth-of-type(2) { right:-80px; bottom:-56px; transform:rotate(14deg); }
+  footer { background:var(--pink); text-align:center; padding:0 24px calc(104px + env(safe-area-inset-bottom)); font-size:14px; } footer a { color:#fff; padding:12px; display:inline-block; }
+
+  .bar { position:fixed; z-index:5; left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:420px; margin:0 auto; box-shadow:0 8px 32px #0006; transform:translateY(180%); visibility:hidden; transition:transform .5s var(--soft), visibility 0s .5s; }
+  .bar.on { transform:none; visibility:visible; transition:transform .5s var(--soft); } .bar.on:active { transform:scale(.97); }
+
+  @media (max-width:350px) { h1 { font-size:60px; } h2, .last h2 { font-size:48px; } .card h3 { font-size:36px; } }
   @media (min-width:760px) {
-    .jam { padding:88px 32px; } .jam .in { grid-template-columns:1fr 440px; gap:72px; } h2 { font-size:60px; } .last h2 { font-size:72px; }
-    dl { grid-template-columns:1fr 1fr; } h1 { font-size:56px; }
+    .hero .in { padding:32px 32px 320px; } h1 { font-size:128px; line-height:.88; margin:48px 0 24px -6px; } .hero .sub { font-size:24px; line-height:32px; }
+    .card { height:640px; padding:48px; } .card h3 { font-size:96px; line-height:.9; } .card p { font-size:20px; line-height:28px; } .card video { left:auto; right:72px; top:56px; width:320px; margin:0; }
+    .jam { padding:96px 32px; } .jam .in { grid-template-columns:1fr 440px; gap:64px; } h2 { font-size:72px; }
+    .line { font-size:72px; padding:128px 32px; } .list { grid-template-columns:repeat(4,1fr); } .last h2 { font-size:128px; line-height:.88; } .last img { width:360px; height:360px; }
+    .part { padding-bottom:96px; }
   }
+  @media (min-width:760px) and (max-width:1000px) { .card h3 { font-size:60px; } .jam .in { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .line span { opacity:1; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#games">Skip to the games</a>
 <main>
-  <section class="top">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="icon"><img src="img/icon.jpg" width="132" height="132" alt="Dotorama app icon"><canvas id="logo" aria-hidden="true"></canvas></div>
-    <h1><span style="--i:0">12</span> <span style="--i:1">tiny</span> <span style="--i:2">games</span> <span style="--i:3">in</span> <span style="--i:4">one</span> <span style="--i:5">app</span></h1>
-    <p>Brick breaker, parking puzzles, ball sort, merge and more. No Wi-Fi needed.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
-    <p class="note">Dotorama is free on iPhone</p>
+  <section class="hero" id="hero">
+    <canvas id="pit" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="brand"><img src="img/icon.jpg" width="40" height="40" alt="">Dotorama<span id="tip">Tap to drop balls</span></div>
+      <h1>Stuck waiting? Play&nbsp;this.</h1>
+      <p class="sub">12 tiny games in one free iPhone app.<br>No Wi-Fi needed.</p>
+      <a class="btn" id="go" href="https://apps.apple.com/app/id6838222502">Get it on the App Store</a>
+    </div>
   </section>
-  <section class="shots" aria-label="Games" tabindex="0">
-    <figure>
-      <figcaption><strong>Dodge the rocks</strong>Asteroid Runner</figcaption>
-      <video src="video/asteroid.mp4" poster="video/asteroid.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Asteroid Runner gameplay"></video>
-    </figure>
-    <figure>
-      <figcaption><strong>Drop and merge</strong>Falling Figures</figcaption>
-      <video src="video/falling.mp4" poster="video/falling.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Falling Figures gameplay"></video>
-    </figure>
-    <figure>
-      <figcaption><strong>Sort every color</strong>Sortopia</figcaption>
-      <video src="video/sortopia.mp4" poster="video/sortopia.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Sortopia gameplay"></video>
-    </figure>
-    <figure>
-      <figcaption><strong>Break the wall</strong>Brick Club</figcaption>
+  <div class="strip" aria-hidden="true"><div><span>Unparked</span><span>Asteroid Runner</span><span>Brick Club</span><span>Falling Figures</span><span>Sortopia</span><span>Stack Unchained</span><span>Arrowgance</span><span>Pair Enough</span><span>Tileception</span><span>Watt Club</span><span>Copy Me If You Can</span><span>Tap Gun</span><span>Unparked</span><span>Asteroid Runner</span><span>Brick Club</span><span>Falling Figures</span><span>Sortopia</span><span>Stack Unchained</span><span>Arrowgance</span><span>Pair Enough</span><span>Tileception</span><span>Watt Club</span><span>Copy Me If You Can</span><span>Tap Gun</span></div></div>
+  <section class="stack" id="games" aria-label="Games">
+    <article class="card" style="background:#ff7a1a">
+      <div class="say2"><p>Brick Club</p><h3>Break bricks.<br>Catch boosts.</h3></div>
       <video src="video/brick.mp4" poster="video/brick.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Brick Club gameplay"></video>
-    </figure>
-    <figure>
-      <figcaption><strong>Clear the jam</strong>Unparked</figcaption>
-      <video src="video/unparked.mp4" poster="video/unparked.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Unparked gameplay"></video>
-    </figure>
-    <figure>
-      <figcaption><strong>Hit the dots</strong>Tap Gun</figcaption>
+    </article>
+    <article class="card" style="background:#ffd60a">
+      <div class="say2"><p>Falling Figures</p><h3>Match twins.<br>Double up.</h3></div>
+      <video src="video/falling.mp4" poster="video/falling.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Falling Figures gameplay"></video>
+    </article>
+    <article class="card" style="background:#b79cff">
+      <div class="say2"><p>Asteroid Runner</p><h3>Dodge rocks.<br>Catch stars.</h3></div>
+      <video src="video/asteroid.mp4" poster="video/asteroid.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Asteroid Runner gameplay"></video>
+    </article>
+    <article class="card" style="background:#3ddcf5">
+      <div class="say2"><p>Sortopia</p><h3>Pour. Sort.<br>Breathe.</h3></div>
+      <video src="video/sortopia.mp4" poster="video/sortopia.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Sortopia gameplay"></video>
+    </article>
+    <article class="card" style="background:#b8f02e">
+      <div class="say2"><p>Tap Gun</p><h3>See a dot?<br>Hit it.</h3></div>
       <video src="video/tapgun.mp4" poster="video/tapgun.jpg" width="400" height="866" muted loop playsinline preload="none" aria-label="Tap Gun gameplay"></video>
-    </figure>
+    </article>
   </section>
   <section class="jam" id="jam" aria-labelledby="jam-t">
     <div class="in">
       <div>
-        <h2 id="jam-t">Stuck waiting?<br>Free the pink car.</h2>
-        <p>Slide the cars out of the way. This one is a warm-up from Unparked. The app has 60 more.</p>
+        <h2 id="jam-t">Free the pink&nbsp;car.</h2>
+        <p>Slide the others out of the way. This one is a warm-up from Unparked. The app has 60 more.</p>
       </div>
       <div>
         <div class="lot" role="group" aria-label="Parking puzzle. Focus a car and use the arrow keys to slide it."></div>
         <div class="say"><span aria-live="polite">Drag a car to start</span><button class="again" type="button" hidden>Start over</button></div>
-        <a class="get" href="https://apps.apple.com/app/id6838222502">Get the next 60 levels</a>
+        <a class="btn light get" href="https://apps.apple.com/app/id6838222502">Get the next 60 levels</a>
       </div>
     </div>
   </section>
+  <p class="line"><span>Two</span> <span>minutes</span> <span>in</span> <span>a</span> <span>queue.</span> <span>Twenty</span> <span>on</span> <span>a</span> <span>train.</span> <span>Three</span> <span>hours</span> <span>on</span> <span>a</span> <span>plane.</span> <span>There’s</span> <span>a</span> <span>tiny</span> <span>game</span> <span>for</span> <span>that.</span></p>
   <section class="part" aria-labelledby="all-t">
     <h2 id="all-t">All 12 games</h2>
     <ul class="list">
@@ -160,115 +172,114 @@
   </section>
   <section class="part" aria-labelledby="qa-t">
     <h2 id="qa-t">Good to know</h2>
-    <dl>
-      <div><dt>Does it work without Wi-Fi?</dt><dd>Yes. All 12 games play offline: on a plane, on the subway, anywhere.</dd></div>
-      <div><dt>Is it free?</dt><dd>Yes. Version 1.8 and later has no ads. Dotorama Pro is an optional one-time purchase that doubles the stars you earn.</dd></div>
-      <div><dt>What do I need?</dt><dd>An iPhone or iPad. You don't need an account to play.</dd></div>
-      <div><dt>Can I compete with other players?</dt><dd>Yes. Sign in with Game Center, pick a name and a country, and collect stars to climb the global Top 100.</dd></div>
-    </dl>
+    <details open><summary>Is it free?</summary><p>Yes. Version 1.8 and later has no ads. Dotorama Pro is an optional one-time purchase that doubles the stars you earn.</p></details>
+    <details><summary>Does it work without Wi-Fi?</summary><p>Yes. All 12 games play offline: on a plane, on the subway, anywhere.</p></details>
+    <details><summary>What do I need?</summary><p>An iPhone or iPad. You don’t need an account to play.</p></details>
+    <details><summary>Can I compete with other players?</summary><p>Yes. Sign in with Game Center, pick a name and a country, and collect stars to climb the global Top 100.</p></details>
   </section>
   <section class="last">
-    <h2>Your next wait is coming</h2>
-    <a class="cta" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
+    <img src="img/balls/64.webp" width="190" height="190" alt="" loading="lazy"><img src="img/balls/8.webp" width="190" height="190" alt="" loading="lazy">
+    <h2>Your next wait is coming.</h2>
+    <a class="btn" href="https://apps.apple.com/app/id6838222502">Get it on the App Store</a>
   </section>
 </main>
 <footer><a href="./">Support</a><a href="privacy.html">Privacy</a></footer>
-<a class="cta bar" href="https://apps.apple.com/app/id6838222502">Download on the App Store</a>
+<a class="btn light bar" href="https://apps.apple.com/app/id6838222502">Get it on the App Store</a>
 <script>
-  // Play only the clips on screen; people who prefer less motion keep the still image.
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Play only the clips on screen; people who prefer less motion keep the still image.
   const seen = new IntersectionObserver(list => list.forEach(e => {
-    if (e.isIntersecting && !calm.matches) e.target.play().catch(() => {});
-    else e.target.pause();
+    if (e.isIntersecting && !calm.matches) e.target.play().catch(() => {}); else e.target.pause();
   }), { threshold: .15 });
   document.querySelectorAll('video').forEach(v => { v.muted = true; seen.observe(v); });
-  // The App Store button follows once the first one has scrolled away.
-  const bar = document.querySelector('.bar');
-  let past = false, busy = new Set();
+  // The App Store button follows once the first one has scrolled away, and steps aside for the puzzle and the end.
+  const bar = document.querySelector('.bar'), busy = new Set(); let past = false;
   const show = () => bar.classList.toggle('on', past && !busy.size);
-  new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(document.querySelector('.top .cta'));
-  // It steps aside for the puzzle and for the button at the end.
-  const aside = new IntersectionObserver(list => { list.forEach(e => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); show(); }, { threshold: .4 });
+  new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(document.getElementById('go'));
+  const aside = new IntersectionObserver(list => { list.forEach(e => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); show(); }, { threshold: .3 });
   document.querySelectorAll('.lot, .last').forEach(e => aside.observe(e));
+  // Words light up one by one.
+  const lit = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); lit.unobserve(e.target); } }), { rootMargin: '0px 0px -30% 0px' });
+  document.querySelectorAll('.line span').forEach((w, i) => { w.style.transitionDelay = i % 5 * 60 + 'ms'; lit.observe(w); });
 
-  // Phones lean and grow toward the centre as the row is swiped.
-  const row = document.querySelector('.shots'), figs = [...row.children];
-  let queued = false;
-  const lean = () => {
-    queued = false;
-    if (calm.matches || innerWidth >= 1000) return figs.forEach(f => f.style.transform = '');
-    const mid = row.scrollLeft + row.clientWidth / 2;
-    figs.forEach(f => {
-      const d = Math.max(-1, Math.min(1, (f.offsetLeft - row.offsetLeft + f.offsetWidth / 2 - mid) / row.clientWidth));
-      f.style.transform = `perspective(900px) rotateY(${-d * 22}deg) scale(${1 - Math.abs(d) * .1})`;
-    });
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(lean); } };
-  row.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); lean();
-
-  // Icon: the logo's own dots rebuild themselves as things from the games.
-  const star = [667,162,15,667,219,19,611,219,15,611,275,23,667,275,19,555,275,15,555,331,24,611,331,24,499,331,14,667,331,15,499,387,24,555,387,24,611,387,23,443,387,20,667,387,20,387,387,15,723,387,15,387,443,23,443,443,24,499,443,24,555,443,24,611,443,23,667,443,24,331,443,20,723,443,20,275,443,15,779,443,15,275,499,24,331,499,24,387,499,24,443,499,24,499,499,24,555,499,24,611,499,24,667,499,24,723,499,24,163,499,20,219,499,20,779,499,20,835,499,20,107,499,14,891,499,14,331,555,24,387,555,23,443,555,24,499,555,24,555,555,24,611,555,23,275,555,20,667,555,20,219,555,15,723,555,15,387,611,23,443,611,23,499,611,24,331,611,20,555,611,20,275,611,15,611,611,15,387,667,24,443,667,24,331,667,15,499,667,14,387,723,23,331,723,19,443,723,15,331,779,19,387,779,15,331,836,15];
-  const art = [
-    ['.......#.......','......###......','......###......','.....#####.....','.....##.##.....','.....##.##.....','.....#####.....','.....#####.....','....#######....','...#########...','...##.###.##...','...#..###..#...','.......#.......','......#.#......','.......#.......'],
-    ['...............','...............','...............','...............','....######.....','...##..#.##....','..##...#..##...','.#############.','.#############.','.##...###...##.','..#.#..#..#.#..','...###...###...','....#.....#....','...............','...............'],
-    ['...............','.....#####.....','...##.....##...','..#.........#..','..#..#...#..#..','.#...#...#...#.','.#...#...#...#.','.#...........#.','.#..#.....#..#.','.#..##...##..#.','..#..#####..#..','..#.........#..','...##.....##...','.....#####.....','...............']
-  ].map(g => g.flatMap((r, y) => [...r].flatMap((c, x) => c === '#' ? [[.107 + x * .056, .107 + y * .056, .022]] : [])));
-  const logo = [];
-  for (let i = 0; i < star.length; i += 3) logo.push([star[i] / 1000, star[i + 1] / 1000, star[i + 2] / 1000]);
-  const shapes = [logo, ...art], N = Math.max(...shapes.map(s => s.length));
-  // Extra dots double up on existing ones, so every shape uses the same set.
-  const full = shapes.map(s => Array.from({ length: N }, (_, i) => s[i % s.length]));
-  const dots = full[0].map((p, i) => { const a = i * 2.4; return { x: .5 + Math.cos(a) * .9, y: .5 + Math.sin(a) * .9, r: 0, vx: 0, vy: 0 }; });
-
-  const fit = c => {
-    const k = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
-    if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
-    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return [g, w, h];
-  };
-  const lc = document.getElementById('logo'), fc = document.getElementById('field'), hero = document.querySelector('.top');
-  const ripples = [];
-  hero.addEventListener('pointerdown', e => { const b = hero.getBoundingClientRect(); ripples.push([e.clientX - b.left, e.clientY - b.top, performance.now()]); if (ripples.length > 4) ripples.shift(); });
-
-  let run = 0, t0 = 0, last = 0;
-  const frame = now => {
-    run = requestAnimationFrame(frame);
-    if (!t0) t0 = last = now;
-    const t = (now - t0) / 1000, steps = Math.min(6, Math.max(1, Math.round((now - last) / 8.3))); last = now;
-    // Logo holds 3.2 s, each game shape 2 s.
-    const u = t % 9.2, which = u < 3.2 ? 0 : 1 + Math.floor((u - 3.2) / 2), goal = full[which];
-    let [g, w, h] = fit(lc);
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2b2c35'); bg.addColorStop(1, '#17181d');
-    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = '#ff2d7e';
-    dots.forEach((d, i) => {
-      const p = goal[i];
-      for (let s = 0; s < steps; s++) {
-        d.vx += ((p[0] - d.x) * 150 - d.vx * 20) / 120; d.vy += ((p[1] - d.y) * 150 - d.vy * 20) / 120;
-        d.x += d.vx / 120; d.y += d.vy / 120; d.r += (p[2] - d.r) * .08;
+  // First screen: a pocket version of Falling Figures.
+  {
+    const hero = document.getElementById('hero'), cv = document.getElementById('pit'), tip = document.getElementById('tip'), go = document.getElementById('go');
+    const g = cv.getContext('2d'), pics = {}; let W = 0, H = 0, K = 1, btn = null, balls = [], rings = [], score = 0, run = 0, last = 0, still = 0, near = true, queue = [];
+    for (let v = 2; v <= 256; v *= 2) { const i = new Image(); i.onload = () => wake(); i.src = `img/balls/${v}.webp`; pics[v] = i; }
+    const size = v => Math.min(1.5, Math.max(1, W / 520)) * (17 + Math.log2(v) * 5);
+    const lay = () => {
+      const b = hero.getBoundingClientRect(), a = go.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = W;
+      W = b.width; H = b.height; K = k; cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+      btn = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+      if (w && w !== W) balls.forEach(o => { o.x *= W / w; o.r = size(o.v); });
+      wake();
+    };
+    const add = (v, x, y) => { const r = size(v); balls.push({ v, r, x: Math.max(r, Math.min(W - r, x)), y, vx: Math.random() * 80 - 40, vy: y < 0 ? 700 : 0, a: Math.random() - .5, s: 0 }); };
+    const room = () => { // keep the pile below the button
+      const area = W * Math.max(120, H - btn.y - btn.h - 16) * .72; let sum = 0;
+      balls.forEach(o => sum += Math.PI * o.r * o.r);
+      while (sum > area && balls.length > 1) { const o = balls.shift(); sum -= Math.PI * o.r * o.r; if (o.y > 0) rings.push({ x: o.x, y: o.y, r: o.r, t: 0 }); }
+    };
+    const step = dt => {
+      for (const o of balls) { o.vy += 2200 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.vx / o.r * dt; o.s = Math.min(1, o.s + dt * 7); }
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const p = balls[i], q = balls[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, gap = p.r + q.r - d;
+        if (gap <= -1) continue;
+        if (p.v === q.v && p.y > 0 && q.y > 0) {
+          const v = p.v * 2, x = (p.x + q.x) / 2, y = (p.y + q.y) / 2; balls.splice(j, 1); balls.splice(i, 1);
+          score += v; tip.textContent = 'Score ' + score; rings.push({ x, y, r: size(v), t: 0 });
+          if (v <= 256) { add(v, x, y); const n = balls[balls.length - 1]; n.vy = -260; n.s = .55; }
+          return;
+        }
+        if (gap <= 0) continue;
+        const nx = dx / d, ny = dy / d, mp = p.r * p.r, mq = q.r * q.r, m = mp + mq;
+        p.x -= nx * gap * mq / m; p.y -= ny * gap * mq / m; q.x += nx * gap * mp / m; q.y += ny * gap * mp / m;
+        const u = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny; if (u >= 0) continue;
+        const k = -(u < -120 ? 1.25 : 1) * u / m; p.vx -= k * mq * nx; p.vy -= k * mq * ny; q.vx += k * mp * nx; q.vy += k * mp * ny;
       }
-      g.beginPath(); g.arc(d.x * w, d.y * h, d.r * w, 0, 7); g.fill();
-    });
-    [g, w, h] = fit(fc); g.clearRect(0, 0, w, h);
-    const step = 22;
-    for (let y = step / 2; y < h; y += step) for (let x = (w % step) / 2; x < w; x += step) {
-      let a = .1 + .16 * Math.max(0, Math.sin((x + y * 1.4) / 95 - t * 1.1)) ** 3, hot = 0;
-      for (const [rx, ry, rt] of ripples) {
-        const age = (now - rt) / 1000; if (age > 1.6) continue;
-        hot = Math.max(hot, (1 - Math.abs(Math.hypot(x - rx, y - ry) - age * 330) / 42) * (1 - age / 1.6));
+      for (const o of balls) {
+        if (o.x < o.r) { o.x = o.r; o.vx = Math.abs(o.vx) * .4; } if (o.x > W - o.r) { o.x = W - o.r; o.vx = -Math.abs(o.vx) * .4; }
+        if (o.y > H - o.r) { o.y = H - o.r; o.vy = o.vy > 90 ? -o.vy * .28 : 0; o.vx *= .985; }
+        o.vx *= .999;
       }
-      g.fillStyle = hot > .05 ? `rgba(255,45,126,${Math.min(1, a + hot)})` : `rgba(255,255,255,${a})`;
-      g.beginPath(); g.arc(x, y, 1.3 + Math.max(0, hot) * 3, 0, 7); g.fill();
-    }
-  };
-  // Draw only while the top of the page is visible.
-  let near = true;
-  const power = () => {
-    const go = near && !document.hidden && !calm.matches;
-    if (go && !run) { last = performance.now(); run = requestAnimationFrame(frame); }
-    if (!go && run) { cancelAnimationFrame(run); run = 0; }
-    lc.hidden = fc.hidden = calm.matches;
-  };
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; power(); }).observe(hero);
-  document.addEventListener('visibilitychange', power); calm.addEventListener('change', power); power();
+    };
+    const draw = dt => {
+      g.setTransform(K, 0, 0, K, 0, 0); g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const o of balls) {
+        const pic = pics[o.v], r = o.r * o.s; if (!pic.complete || !pic.naturalWidth) continue;
+        g.save(); g.translate(o.x, o.y); g.drawImage(pic, -r, -r, r * 2, r * 2); g.rotate(Math.max(-.5, Math.min(.5, Math.sin(o.a) * .5)));
+        g.font = `800 ${r * (o.v > 99 ? .68 : .9)}px -apple-system, "SF Pro Display", sans-serif`; g.fillStyle = o.v === 256 ? '#0b0b10' : '#fff'; g.fillText(o.v, 0, r * .04); g.restore();
+      }
+      rings = rings.filter(o => (o.t += dt * 2.4) < 1);
+      for (const o of rings) { g.beginPath(); g.arc(o.x, o.y, o.r * (1 + o.t * .9), 0, 7); g.lineWidth = 6 * (1 - o.t); g.strokeStyle = `rgba(255,255,255,${.9 * (1 - o.t)})`; g.stroke(); }
+    };
+    const frame = now => {
+      const dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
+      while (queue.length && queue[0].at <= now) { const q = queue.shift(); add(q.v, q.x * W, -60); }
+      const n = Math.ceil(dt / .005); for (let i = 0; i < n; i++) step(dt / n);
+      room(); draw(dt);
+      // Rest once everything has settled.
+      still = queue.length || rings.length || balls.some(o => Math.hypot(o.vx, o.vy) > 26 || o.s < 1) ? 0 : still + dt;
+      run = still < 1.2 && near && !document.hidden ? requestAnimationFrame(frame) : 0;
+    };
+    const wake = () => {
+      still = 0; if (!W) return;
+      if (calm.matches) { queue.splice(0).forEach(q => add(q.v, q.x * W, H * .7 * Math.random())); for (let i = 0; i < 900; i++) step(.008); room(); balls.forEach(o => o.s = 1); rings = []; draw(0); return; }
+      if (!run && near && !document.hidden) { last = performance.now(); run = requestAnimationFrame(frame); }
+    };
+    lay(); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay);
+    const t = performance.now() + 250;
+    queue = [[64, .2], [16, .82], [128, .62], [8, .4], [32, .9], [4, .1], [256, .35], [2, .7], [16, .06], [8, .94], [4, .55]].map(([v, x], i) => ({ v, x, at: t + i * 130 }));
+    wake();
+    let turn = 0;
+    hero.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const b = hero.getBoundingClientRect(); add([2, 4, 8, 2, 16, 4][turn++ % 6], e.clientX - b.left, Math.min(e.clientY - b.top, H - 80)); wake();
+    });
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) wake(); }).observe(hero);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  }
 
   // Playable parking puzzle: [picture, row, column, length, direction]. The first car is yours.
   {
